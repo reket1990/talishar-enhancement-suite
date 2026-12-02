@@ -8,13 +8,19 @@ const CSS = `
   /* Hide "Support us on Metafy" buttons wherever they appear. */
   a[href*="metafy.gg"] { display: none !important; }
 
-  /* Hide the Rust Counter panel. Talishar-FE/src/components/RustCounterPanel
-     dropped the old #rust-counter-tooltip hook; match instead via the two
-     distinctive descendants that survive CSS-module hashing: the rust-counter
-     sprite (panel > titleRow > counterImages > img) and the #clearRust button
-     (panel > watchAdWrapper > button). Either is present whenever the panel
-     actually shows accumulated counters. */
-  div:has(> div > span > img[src$="/rust-counter.webp"]),
+  /* Hide the Rust Counter panel. Vite preserves CSS-module local names as
+     class prefixes (_panel_<hash>, _helpWrapper_<hash>, _helpIcon_<hash>).
+     helpWrapper and helpIcon are declared only in RustCounterPanel.module.css,
+     so a class-substring match on either is unique to this panel.
+     Each rule is split out so a parse issue in one can't invalidate the others. */
+
+  /* Walk up from the helpWrapper <span> to the panel root <div>: panel >
+     titleRow(div) > helpWrapper(span). Child combinators only, so the match
+     is anchored at the panel and cannot travel further up the tree. */
+  div:has(> div > span[class*="_helpWrapper_"]) { display: none !important; }
+
+  /* Fallbacks via the counter sprite and the clear-ad button (counters > 0). */
+  div:has(> div > span > img[src$="rust-counter.webp"]) { display: none !important; }
   div:has(> div > #clearRust) { display: none !important; }
 
   /* Hide the "Ad Blocker Detected" popup. Structural signature: container
