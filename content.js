@@ -47,9 +47,34 @@ function setEnabledMarker(enabled) {
   document.documentElement.dataset.tesEnabled = enabled ? "true" : "false";
 }
 
+// Auto-decline the cookie-consent banner (analytics opt-out). Talishar-FE's
+// CookieConsent component only shows the banner when localStorage.cookieConsent
+// is unset, and only loads Google Analytics when it equals "accepted". Writing
+// "declined" at document_start suppresses the banner and keeps GA out. Also
+// clears any _ga* cookies that may have been set during a previous visit when
+// the user had accepted (mirrors clearAnalyticsCookies in privacyPreferences.ts).
+function declineCookieConsent() {
+  try {
+    if (localStorage.getItem("cookieConsent") !== "declined") {
+      localStorage.setItem("cookieConsent", "declined");
+      localStorage.setItem("cookieConsentDate", new Date().toISOString());
+    }
+  } catch {}
+  try {
+    const expiry = "expires=Thu, 01 Jan 1970 00:00:00 GMT";
+    for (const raw of document.cookie.split(";")) {
+      const name = raw.split("=")[0].trim();
+      if (name !== "_ga" && !name.startsWith("_ga_")) continue;
+      document.cookie = `${name}=; ${expiry}; path=/`;
+      document.cookie = `${name}=; ${expiry}; path=/; domain=.${location.hostname}`;
+    }
+  } catch {}
+}
+
 // Optimistic default: enabled. Adjust once storage resolves.
 setEnabledMarker(true);
 injectStyles();
+declineCookieConsent();
 
 chrome.storage.local.get("enabled").then(({ enabled = true }) => {
   setEnabledMarker(enabled);
@@ -60,6 +85,10 @@ chrome.storage.onChanged.addListener((changes, area) => {
   if (area !== "local" || !("enabled" in changes)) return;
   const enabled = changes.enabled.newValue !== false;
   setEnabledMarker(enabled);
-  if (enabled) injectStyles();
-  else removeStyles();
+  if (enabled) {
+    injectStyles();
+    declineCookieConsent();
+  } else {
+    removeStyles();
+  }
 });
