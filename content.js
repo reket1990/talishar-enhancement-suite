@@ -8,9 +8,14 @@ const CSS = `
   /* Hide "Support us on Metafy" buttons wherever they appear. */
   a[href*="metafy.gg"] { display: none !important; }
 
-  /* Hide the Rust Counter panel. Matches the .panel root via its stable
-     grandchild #rust-counter-tooltip (panel > helpWrapper span > tooltip). */
-  div:has(> * > #rust-counter-tooltip) { display: none !important; }
+  /* Hide the Rust Counter panel. Talishar-FE/src/components/RustCounterPanel
+     dropped the old #rust-counter-tooltip hook; match instead via the two
+     distinctive descendants that survive CSS-module hashing: the rust-counter
+     sprite (panel > titleRow > counterImages > img) and the #clearRust button
+     (panel > watchAdWrapper > button). Either is present whenever the panel
+     actually shows accumulated counters. */
+  div:has(> div > span > img[src$="/rust-counter.webp"]),
+  div:has(> div > #clearRust) { display: none !important; }
 
   /* Hide the "Ad Blocker Detected" popup. Structural signature: container
      div has a child div containing both a Metafy link inside a <p> and a
