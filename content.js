@@ -16,12 +16,9 @@ const CSS = `
 
   /* Walk up from the helpWrapper <span> to the panel root <div>: panel >
      titleRow(div) > helpWrapper(span). Child combinators only, so the match
-     is anchored at the panel and cannot travel further up the tree. */
+     is anchored at the panel and cannot travel further up the tree. The
+     helpWrapper is rendered in every non-supporter variant of the panel. */
   div:has(> div > span[class*="_helpWrapper_"]) { display: none !important; }
-
-  /* Fallbacks via the counter sprite and the clear-ad button (counters > 0). */
-  div:has(> div > span > img[src$="rust-counter.webp"]) { display: none !important; }
-  div:has(> div > #clearRust) { display: none !important; }
 
   /* Hide the "Ad Blocker Detected" popup. Structural signature: container
      div has a child div containing both a Metafy link inside a <p> and a
