@@ -20,15 +20,13 @@ const CSS = `
      helpWrapper is rendered in every non-supporter variant of the panel. */
   div:has(> div > span[class*="_helpWrapper_"]) { display: none !important; }
 
-  /* Hide all ads and their wrapper containers. AdUnit renders
+  /* Hide ad wrappers. AdUnit (src/components/ads/AdUnit.tsx) renders
      <div class="ad-unit" data-ad="..."> inside a dedicated sidebar/row
-     wrapper (aside.rightRail, aside.leftRail, div.mobileAd, div.adRow —
-     all CSS-module-hashed, each holds the ad as its sole child). Hiding
-     just the ad-unit leaves the wrapper as an empty box, so :has() the
-     parent too. [data-reviq-sticky-ad] is the bottom-right anchor. */
-  :has(> .ad-unit),
-  .ad-unit,
-  [data-reviq-sticky-ad] { display: none !important; }
+     wrapper (aside.rightRail, aside.leftRail, div.mobileAd, div.adRow)
+     and display:none on the wrapper cascades to the ad-unit inside. The
+     rev.iq sticky anchor is already stopped by the network block in
+     rules.json, so no CSS fallback is needed for it. */
+  :has(> .ad-unit) { display: none !important; }
 
   /* Lobby deck-selection screen has its own LobbyAd component (grid-area:
      lobbyad) rendered inside a .gridLayoutWithAd grid that adds a dedicated
