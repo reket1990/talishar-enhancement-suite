@@ -30,6 +30,21 @@ const CSS = `
   .ad-unit,
   [data-reviq-sticky-ad] { display: none !important; }
 
+  /* Lobby deck-selection screen has its own LobbyAd component (grid-area:
+     lobbyad) rendered inside a .gridLayoutWithAd grid that adds a dedicated
+     third row for the ad. Hide the component and collapse the grid back to
+     the ad-free template so .deckSelectorContainer (grid-area: weapons)
+     gets that row's vertical space back. Class prefixes _lobbyAd_ and
+     _gridLayoutWithAd_ are unique to Talishar-FE's Lobby module CSS. */
+  [class*="_lobbyAd_"] { display: none !important; }
+  [class*="_gridLayoutWithAd_"] {
+    grid-template-columns: minmax(300px, 0.6fr) 2fr 260px !important;
+    grid-template-rows: 240px 1fr !important;
+    grid-template-areas:
+      "hero weapons matchups"
+      "chat weapons matchups" !important;
+  }
+
   /* Hide the "Ad Blocker Detected" popup. Structural signature: container
      div has a child div containing both a Metafy link inside a <p> and a
      dismiss <button> — unique to AdBlockingRecovery in Talishar-FE. */
