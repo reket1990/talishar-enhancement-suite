@@ -33,6 +33,15 @@
       "world": "MAIN"
     }
   ],
-  "permissions": ["storage"],
-  "host_permissions": ["https://talishar.net/*", "https://*.talishar.net/*"]
+  "permissions": ["storage", "declarativeNetRequest"],
+  "host_permissions": ["https://talishar.net/*", "https://*.talishar.net/*"],
+  "declarative_net_request": {
+    "rule_resources": [
+      {
+        "id": "ads",
+        "enabled": true,
+        "path": "rules.json"
+      }
+    ]
+  }
 }

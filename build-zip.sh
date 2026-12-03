@@ -23,6 +23,7 @@ zip -r "$ZIP_PATH" \
   popup.html \
   popup.css \
   popup.js \
+  rules.json \
   icons/ \
   -x "*.DS_Store"
 

@@ -20,6 +20,16 @@ const CSS = `
      helpWrapper is rendered in every non-supporter variant of the panel. */
   div:has(> div > span[class*="_helpWrapper_"]) { display: none !important; }
 
+  /* Hide all ads and their wrapper containers. AdUnit renders
+     <div class="ad-unit" data-ad="..."> inside a dedicated sidebar/row
+     wrapper (aside.rightRail, aside.leftRail, div.mobileAd, div.adRow —
+     all CSS-module-hashed, each holds the ad as its sole child). Hiding
+     just the ad-unit leaves the wrapper as an empty box, so :has() the
+     parent too. [data-reviq-sticky-ad] is the bottom-right anchor. */
+  :has(> .ad-unit),
+  .ad-unit,
+  [data-reviq-sticky-ad] { display: none !important; }
+
   /* Hide the "Ad Blocker Detected" popup. Structural signature: container
      div has a child div containing both a Metafy link inside a <p> and a
      dismiss <button> — unique to AdBlockingRecovery in Talishar-FE. */
